@@ -1,5 +1,5 @@
 [project]
-name = 'jenkins-mcp'
+name = 'iflow-mcp_kjozsa-jenkins-mcp'
 version = '0.1.1'
 description = 'MCP server for managing Jenkins operations'
 authors = [

@@ -1,0 +1,8 @@
+2026-02-11 21:53:08 - INFO - 🚀 启动FastMCP服务器: /app/auto-mcp-upload/.venv/bin/python -m jenkins-mcp (工作目录: /app/auto-mcp-upload/data/8149)
+2026-02-11 21:53:09 - ERROR - ❌ 服务器启动失败: /app/auto-mcp-upload/.venv/bin/python: No module named  jenkins-mcp
+
+2026-02-11 21:53:09 - ERROR - ❌ 清理资源时发生错误: 
+
+🔄 开始FastMCP测试...
+
+❌ FastMCP测试失败！请检查服务器配置和构建

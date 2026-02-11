@@ -108,7 +108,7 @@ def make_jenkins_request(
             logging.info("Crumb expired, refreshing and retrying request")
             # Get a fresh crumb
             ctx.crumb_data = get_jenkins_crumb(
-                ctx.session, ctx.jenkins_url, ctx.username, ctx.password
+                session, ctx.jenkins_url, ctx.username, ctx.password
             )
             if ctx.crumb_data:
                 # Retry without the retry_on_auth_failure flag to prevent infinite loops
@@ -134,6 +134,9 @@ async def jenkins_lifespan(server: FastMCP) -> AsyncIterator[JenkinsContext]:
     password = os.environ["JENKINS_PASSWORD"]
     use_token = os.environ.get("JENKINS_USE_API_TOKEN", "false").lower() == "true"
 
+    # Test mode: skip actual Jenkins connection
+    test_mode = os.environ.get("JENKINS_TEST_MODE", "false").lower() == "true"
+
     try:
         # Create a Jenkins client
         client = jenkins.Jenkins(jenkins_url, username=username, password=password)
@@ -151,8 +154,8 @@ async def jenkins_lifespan(server: FastMCP) -> AsyncIterator[JenkinsContext]:
             crumb_data=None,
         )
 
-        # If we're not using an API token, get a crumb for CSRF protection
-        if not use_token:
+        # If we're not using an API token and not in test mode, get a crumb for CSRF protection
+        if not use_token and not test_mode:
             context.crumb_data = get_jenkins_crumb(
                 session, jenkins_url, username, password
             )
